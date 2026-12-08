@@ -1,12 +1,13 @@
 import type { CSSProperties } from "react";
-import { hero } from "@/content/en";
-import { site, waLink, formatINR } from "@/config/site";
+import { waLink, formatINR } from "@/config/site";
+import type { SiteContent, SiteView } from "@/content/model";
+
 import { Ornament, WhatsAppIcon } from "./ui";
 import Flow from "./Flow";
 import Sparkles from "./Sparkles";
 import Celestial from "./Celestial";
 
-export default function Hero() {
+export default function Hero({ site, hero }: { site: SiteView; hero: SiteContent["hero"] }) {
   const words = site.name.split(" ");
   return (
     <section id="top" className="relative isolate flex min-h-[100svh] items-center overflow-hidden pt-28 pb-24 md:pt-32">
@@ -43,7 +44,7 @@ export default function Hero() {
           <a href="#contact" className="btn btn-gold beam relative no-underline">
             Book a consultation, {formatINR(site.consultationFee)}
           </a>
-          <a href={waLink()} target="_blank" rel="noopener noreferrer" className="btn btn-line no-underline">
+          <a href={waLink(site.whatsapp)} target="_blank" rel="noopener noreferrer" className="btn btn-line no-underline">
             <WhatsAppIcon width={18} height={18} /> WhatsApp
           </a>
         </div>

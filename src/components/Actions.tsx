@@ -1,15 +1,17 @@
 import Link from "next/link";
 import { Phone, Navigation } from "lucide-react";
-import { site, waLink, directionsUrl, filled } from "@/config/site";
+import { waLink, directionsUrl, filled } from "@/config/site";
+import type { SiteView } from "@/content/model";
+
 import { WhatsAppIcon } from "./ui";
 
 // Floating WhatsApp (tablet and up) and a sticky action bar on phones.
-export default function Actions() {
+export default function Actions({ site }: { site: SiteView }) {
   const item = "flex min-h-14 flex-1 flex-col items-center justify-center gap-1 text-xs text-ink no-underline active:bg-paper-3";
   return (
     <>
       <a
-        href={waLink()}
+        href={waLink(site.whatsapp)}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"
@@ -24,7 +26,7 @@ export default function Actions() {
             <Phone size={19} strokeWidth={1.25} className="text-accent" aria-hidden="true" /> Call
           </a>
         )}
-        <a href={waLink()} target="_blank" rel="noopener noreferrer" className={item}>
+        <a href={waLink(site.whatsapp)} target="_blank" rel="noopener noreferrer" className={item}>
           <WhatsAppIcon width={19} height={19} className="text-accent" /> WhatsApp
         </a>
         <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className={item}>

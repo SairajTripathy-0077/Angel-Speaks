@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
-import { site, formatINR } from "@/config/site";
+import { formatINR } from "@/config/site";
+import { getContent } from "@/lib/content";
+import { siteOf } from "@/content/model";
 
 export const metadata: Metadata = {
   title: "Terms & Booking Policy",
@@ -9,7 +11,8 @@ export const metadata: Metadata = {
 };
 
 // TODO: confirm every policy detail below with the client before launch.
-export default function Page() {
+export default async function Page() {
+  const site = siteOf(await getContent());
   return (
     <LegalPage title="Terms & Booking Policy">
       <p>By booking a consultation or using this website you agree to these terms.</p>

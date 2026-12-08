@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
-import { disclaimerText } from "@/content/en";
+import { getContent } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Disclaimer",
@@ -8,7 +8,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/disclaimer" },
 };
 
-export default function Page() {
+export default async function Page() {
+  const { disclaimer: disclaimerText } = await getContent();
   return (
     <LegalPage title="Disclaimer">
       <p className="text-lg text-ink">{disclaimerText}</p>

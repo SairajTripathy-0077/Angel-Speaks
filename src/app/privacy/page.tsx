@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
-import { site } from "@/config/site";
+
+import { getContent } from "@/lib/content";
+import { siteOf } from "@/content/model";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -8,7 +10,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
 };
 
-export default function Page() {
+export default async function Page() {
+  const site = siteOf(await getContent());
   return (
     <LegalPage title="Privacy Policy">
       <p>Your privacy matters to us. This page explains what we collect and how we use it.</p>

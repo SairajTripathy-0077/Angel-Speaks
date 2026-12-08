@@ -3,16 +3,18 @@ import Hero from "@/components/Hero";
 import Services from "@/components/Services";
 import About from "@/components/About";
 import Products from "@/components/Products";
+import Gallery from "@/components/Gallery";
 import Faq from "@/components/Faq";
 import Visit from "@/components/Visit";
 import BookingForm from "@/components/BookingForm";
 import Footer from "@/components/Footer";
 import Actions from "@/components/Actions";
 import Thread from "@/components/Thread";
-import { site, filled } from "@/config/site";
-import { faqs, services } from "@/content/en";
+import { filled } from "@/config/site";
+import { getContent } from "@/lib/content";
+import { siteOf, type Faq as FaqItem, type Service, type SiteView } from "@/content/model";
 
-const jsonLd = [
+const ldFor = (site: SiteView, services: Service[], faqs: FaqItem[]) => [
   {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
@@ -51,22 +53,29 @@ const jsonLd = [
   },
 ];
 
-export default function Home() {
+export default async function Home() {
+  const c = await getContent(); // cached; a save in /admin refreshes it
+  const site = siteOf(c);
+  const services = c.services.filter((x) => !x.hidden);
+  const products = c.products.filter((x) => !x.hidden);
+  const gallery = c.gallery.filter((x) => !x.hidden);
+  const jsonLd = ldFor(site, services, c.faqs);
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <Header />
+      <Header hasGallery={gallery.length > 0} />
       <main id="main">
-        <Hero />
-        <Services />
-        <About />
-        <Products />
-        <Faq />
-        <Visit />
-        <BookingForm />
+        <Hero site={site} hero={c.hero} />
+        <Services site={site} services={services} line={c.text.consultation} />
+        <About site={site} />
+        <Gallery items={gallery} intro={c.text.gallery} />
+        <Products site={site} items={products} intro={c.text.collection} />
+        <Faq faqs={c.faqs} />
+        <Visit site={site} intro={c.text.visit} />
+        <BookingForm site={site} services={services} />
       </main>
-      <Footer />
-      <Actions />
+      <Footer site={site} disclaimer={c.disclaimer} />
+      <Actions site={site} />
       <Thread />
     </>
   );

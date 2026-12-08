@@ -1,8 +1,10 @@
-import { nav, disclaimerText } from "@/content/en";
-import { site, filled } from "@/config/site";
+import { nav } from "@/content/en";
+import { filled } from "@/config/site";
+import type { SiteView } from "@/content/model";
+
 import { Ornament, InstagramIcon, FacebookIcon, YouTubeIcon } from "./ui";
 
-export default function Footer() {
+export default function Footer({ site, disclaimer }: { site: SiteView; disclaimer: string }) {
   const socials = [
     { href: site.social.instagram, label: "Instagram", Icon: InstagramIcon },
     { href: site.social.facebook, label: "Facebook", Icon: FacebookIcon },
@@ -36,7 +38,7 @@ export default function Footer() {
         </ul>
         )}
         <p className="mx-auto mt-10 max-w-3xl text-sm text-muted">
-          <span className="text-ink">Disclaimer:</span> {disclaimerText}
+          <span className="text-ink">Disclaimer:</span> {disclaimer}
         </p>
         <p className="mt-6 text-sm text-muted">© {site.name}</p>
       </div>

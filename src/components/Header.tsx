@@ -5,7 +5,9 @@ import { Menu, X } from "lucide-react";
 import { nav } from "@/content/en";
 import { Star } from "./ui";
 
-export default function Header({ home = true }: { home?: boolean }) {
+export default function Header({ home = true, hasGallery = false }: { home?: boolean; hasGallery?: boolean }) {
+  // the gallery link appears once the gallery has photos
+  const links = hasGallery ? nav.flatMap((n) => (n.href === "#about" ? [n, { label: "Gallery", href: "#gallery" }] : [n])) : nav;
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const bar = useRef<HTMLDivElement>(null);
@@ -47,7 +49,7 @@ export default function Header({ home = true }: { home?: boolean }) {
           </a>
 
           <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
-            {nav.map((item) => (
+            {links.map((item) => (
               <a key={item.href} href={prefix + item.href} className="rounded-[var(--radius-pill)] px-4 py-2 text-muted no-underline transition-colors hover:bg-paper-3 hover:text-ink">
                 {item.label}
               </a>
@@ -72,7 +74,7 @@ export default function Header({ home = true }: { home?: boolean }) {
         {open && (
           <nav id="mobile-nav" aria-label="Mobile" className="fade-in px-5 pb-6 lg:hidden">
             <ul>
-              {nav.map((item) => (
+              {links.map((item) => (
                 <li key={item.href}>
                   <a href={prefix + item.href} onClick={() => setOpen(false)} className="block border-t border-rule py-4 font-display text-3xl text-ink no-underline">
                     {item.label}

@@ -2,8 +2,11 @@ import type { ReactNode } from "react";
 import Header from "./Header";
 import Footer from "./Footer";
 import { Ornament } from "./ui";
+import { getContent } from "@/lib/content";
+import { siteOf } from "@/content/model";
 
-export default function LegalPage({ title, children }: { title: string; children: ReactNode }) {
+export default async function LegalPage({ title, children }: { title: string; children: ReactNode }) {
+  const c = await getContent();
   return (
     <>
       <Header home={false} />
@@ -14,7 +17,7 @@ export default function LegalPage({ title, children }: { title: string; children
           {children}
         </div>
       </main>
-      <Footer />
+      <Footer site={siteOf(c)} disclaimer={c.disclaimer} />
     </>
   );
 }

@@ -1,7 +1,9 @@
-import { site, mapEmbedUrl, directionsUrl, openInMapsUrl, filled } from "@/config/site";
+import { mapEmbedUrl, directionsUrl, openInMapsUrl, filled } from "@/config/site";
+import type { SiteView } from "@/content/model";
+
 import { SectionHeading } from "./ui";
 
-export default function Visit() {
+export default function Visit({ site, intro }: { site: SiteView; intro: string }) {
   const a = site.address;
   const rows: [string, React.ReactNode][] = [
     ["Address", <>{filled(a.street) && <>{a.street}<br /></>}{a.locality}, {a.region}{filled(a.postalCode) && ` ${a.postalCode}`}</>],
@@ -11,7 +13,7 @@ export default function Visit() {
   return (
     <section id="visit" aria-labelledby="visit-title" className="py-[var(--section-gap-s)]">
       <div className="container">
-        <SectionHeading id="visit-title" title="Visit" intro="By appointment only. Please book before you come." />
+        <SectionHeading id="visit-title" title="Visit" intro={intro} />
         <div className="grid gap-[var(--space-2xl)] md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]">
           <div className="reveal flex flex-col">
             <dl className="space-y-6">

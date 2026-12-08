@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────
-// ALL editable business data lives here.
-// Anything marked TODO must be filled in before launch (see README).
+// Starting values and fixed settings. Once /admin saves, the editable fields
+// (name, fee, founder, contact, address, hours, social) come from the database.
 // ─────────────────────────────────────────────────────────────
 
 export const site = {
@@ -42,8 +42,8 @@ export const mapEmbedUrl = `https://maps.google.com/maps?q=${site.geo.lat},${sit
 export const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${site.geo.lat},${site.geo.lng}`;
 export const openInMapsUrl = `https://www.google.com/maps/search/?api=1&query=${site.geo.lat},${site.geo.lng}`;
 
-export const waLink = (text = "Hi, I'd like to book a consultation at Angel Speaks") =>
-  `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
+export const waLink = (whatsapp: string, text = "Hi, I'd like to book a consultation at Angel Speaks") =>
+  `https://wa.me/${whatsapp}?text=${encodeURIComponent(text)}`;
 
 export const formatINR = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 

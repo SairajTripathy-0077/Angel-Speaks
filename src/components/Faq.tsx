@@ -2,10 +2,10 @@
 
 import * as Accordion from "@radix-ui/react-accordion";
 import { Plus } from "lucide-react";
-import { faqs } from "@/content/en";
+import type { Faq as FaqItem } from "@/content/model";
 import { SectionHeading } from "./ui";
 
-export default function Faq() {
+export default function Faq({ faqs }: { faqs: FaqItem[] }) {
   return (
     <section id="faq" aria-labelledby="faq-title" className="curved relative isolate overflow-hidden bg-paper-2 py-[calc(var(--section-gap-s)+2rem)]">
       <div aria-hidden="true" className="bg-waves fade-edges absolute inset-0 -z-10" />

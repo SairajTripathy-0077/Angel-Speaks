@@ -2,11 +2,10 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { CheckCircle2, Mail, Phone, Send } from "lucide-react";
-import { services } from "@/content/en";
-import { site, waLink, formatINR, filled } from "@/config/site";
+import { waLink, formatINR, filled } from "@/config/site";
+import type { Service, SiteView } from "@/content/model";
 import { SectionHeading, WhatsAppIcon } from "./ui";
 
-const serviceOptions = ["Personal Consultation", ...services.map((s) => s.name)];
 
 type Fields = Record<"name" | "phone" | "email" | "service" | "mode" | "date" | "time" | "message", string>;
 type Errors = Partial<Record<keyof Fields, string>>;
@@ -46,7 +45,8 @@ const summary = (f: Fields) =>
     .filter(Boolean)
     .join("\n");
 
-export default function BookingForm() {
+export default function BookingForm({ site, services }: { site: SiteView; services: Service[] }) {
+  const serviceOptions = ["Personal Consultation", ...services.map((s) => s.name)];
   const formRef = useRef<HTMLFormElement>(null);
   const [service, setService] = useState("");
   const [errors, setErrors] = useState<Errors>({});
@@ -74,7 +74,7 @@ export default function BookingForm() {
     if ((new FormData(ev.currentTarget).get("botcheck") as string | null)) return; // honeypot filled: silently drop
     if (!site.web3formsKey) {
       // No key configured yet: fall back to WhatsApp so no booking is lost.
-      window.open(waLink(summary(f)), "_blank", "noopener");
+      window.open(waLink(site.whatsapp, summary(f)), "_blank", "noopener");
       return;
     }
     setStatus("sending");
@@ -96,7 +96,7 @@ export default function BookingForm() {
 
   const sendWhatsApp = () => {
     const f = check();
-    if (f) window.open(waLink(summary(f)), "_blank", "noopener");
+    if (f) window.open(waLink(site.whatsapp, summary(f)), "_blank", "noopener");
   };
 
   const err = (k: keyof Fields) =>
@@ -115,7 +115,7 @@ export default function BookingForm() {
           <SectionHeading align="start" title="Book a consultation" intro={`${formatINR(site.consultationFee)}, remedies included. We confirm your time on WhatsApp.`} />
           <ul className="-mt-6 space-y-1 text-ink">
             <li>
-              <a href={waLink()} target="_blank" rel="noopener noreferrer" className="flex min-h-12 items-center gap-3 no-underline hover:text-ink-2">
+              <a href={waLink(site.whatsapp)} target="_blank" rel="noopener noreferrer" className="flex min-h-12 items-center gap-3 no-underline hover:text-ink-2">
                 <WhatsAppIcon width={18} height={18} className="text-accent" /> Chat on WhatsApp
               </a>
             </li>

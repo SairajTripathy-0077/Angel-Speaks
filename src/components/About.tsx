@@ -1,12 +1,11 @@
 import Image from "next/image";
-import { site } from "@/config/site";
+import type { SiteView } from "@/content/model";
 import { Ornament, Rise, Star } from "./ui";
 import { Parallax } from "./motion";
 
-// years shows only once it is filled in site.ts
-const years = Number(site.founder.yearsOfExperience);
-
-export default function About() {
+export default function About({ site }: { site: SiteView }) {
+  // years shows only once it is filled in
+  const years = site.founder.yearsOfExperience.trim() ? Number(site.founder.yearsOfExperience) : NaN;
   return (
     <section id="about" aria-labelledby="about-title" className="curved relative isolate overflow-hidden bg-paper-2 py-[calc(var(--section-gap-s)+2rem)]">
       <div aria-hidden="true" className="bg-waves fade-edges absolute inset-0 -z-10" />
@@ -41,7 +40,7 @@ export default function About() {
           </h2>
           <Ornament className="mt-5 md:justify-start" />
           <p className="reveal mx-auto mt-6 max-w-[34ch] text-lead text-ink-2 md:mx-0">
-            Founder of {site.name}, and creator of India&apos;s first angel card decks, Catch That Sign and Animal Whispers
+            {site.founder.bio.replace(/\.\s*$/, "")}
             {Number.isFinite(years) ? `, with ${years} years of practice.` : "."}
           </p>
           <a href="#contact" className="btn btn-line reveal mt-8 no-underline">

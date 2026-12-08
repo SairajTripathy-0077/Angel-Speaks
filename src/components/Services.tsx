@@ -3,8 +3,8 @@
 import { useState } from "react";
 import * as Tabs from "@radix-ui/react-tabs";
 import { Feather, BookOpen, Briefcase, House, HeartHandshake, Hash, Flower2, AudioWaveform, Plus } from "lucide-react";
-import { services, type Service } from "@/content/en";
-import { site, formatINR } from "@/config/site";
+import { formatINR } from "@/config/site";
+import { CATEGORIES, type Service, type SiteView } from "@/content/model";
 import { SectionHeading } from "./ui";
 import Celestial from "./Celestial";
 
@@ -30,11 +30,6 @@ const icons: Record<string, typeof Feather> = {
   "quantum-frequency": AudioWaveform,
 };
 
-const groups = [
-  { value: "personal", label: "Personal", ids: ["angelic-name", "relationship-harmony", "numerology", "lal-kitab"] },
-  { value: "home", label: "Home & business", ids: ["vastu-kua", "business-rituals"] },
-  { value: "wellness", label: "Wellness", ids: ["kundalini-chakra", "quantum-frequency"] },
-];
 
 const priceLabel = (s: Service) => (s.price ? formatINR(s.price) : "Fee shared when you book");
 
@@ -66,8 +61,9 @@ function Row({ s, open, onToggle }: { s: Service; open: boolean; onToggle: () =>
   );
 }
 
-export default function Services() {
+export default function Services({ site, services, line }: { site: SiteView; services: Service[]; line: string }) {
   const [open, setOpen] = useState<string | null>(null);
+  const groups = CATEGORIES.map((g) => ({ ...g, items: services.filter((s) => s.category === g.value) })).filter((g) => g.items.length);
   return (
     <section id="services" className="py-[var(--section-gap-s)]">
       <div className="container">
@@ -79,7 +75,7 @@ export default function Services() {
               <Celestial className="spin-scroll pointer-events-none absolute -top-40 left-1/2 -z-10 h-80 w-80 -translate-x-1/2 opacity-20" />
               <p className="text-muted">One consultation</p>
               <p className="num mt-2 font-display text-[clamp(4rem,9vw,7.5rem)] leading-none text-ink-2">{formatINR(site.consultationFee)}</p>
-              <p className="mx-auto mt-4 max-w-[26ch] text-lead text-ink">Remedies included. In person or online.</p>
+              <p className="mx-auto mt-4 max-w-[26ch] text-lead text-ink">{line}</p>
               <button type="button" onClick={() => book("Personal Consultation")} className="btn btn-gold mt-8 w-full">
                 Book consultation
               </button>
@@ -88,7 +84,7 @@ export default function Services() {
           </div>
 
           {/* the menu, by kind of guidance */}
-          <Tabs.Root defaultValue="personal" className="reveal" onValueChange={() => setOpen(null)}>
+          <Tabs.Root defaultValue={groups[0]?.value} className="reveal" onValueChange={() => setOpen(null)}>
             <Tabs.List aria-label="Kinds of guidance" className="rail -mx-[var(--gutter)] flex gap-2 overflow-x-auto px-[var(--gutter)] lg:mx-0 lg:px-0">
               {groups.map((g) => (
                 <Tabs.Trigger
@@ -103,10 +99,9 @@ export default function Services() {
             {groups.map((g) => (
               <Tabs.Content key={g.value} value={g.value} className="fade-in mt-6 focus-visible:outline-2 focus-visible:outline-focus">
                 <ul className="space-y-2">
-                  {g.ids.map((id) => {
-                    const s = services.find((x) => x.id === id)!;
-                    return <Row key={id} s={s} open={open === id} onToggle={() => setOpen(open === id ? null : id)} />;
-                  })}
+                  {g.items.map((s) => (
+                    <Row key={s.id} s={s} open={open === s.id} onToggle={() => setOpen(open === s.id ? null : s.id)} />
+                  ))}
                 </ul>
               </Tabs.Content>
             ))}
