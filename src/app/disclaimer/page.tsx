@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <LegalPage title="Disclaimer">
-      <p className="text-lg text-ivory">{disclaimerText}</p>
+      <p className="text-lg text-ink">{disclaimerText}</p>
       <h2>Nature of our services</h2>
       <p>
         Angelic guidance, numerology, Lal Kitab astrology, Vastu, chakra balancing and frequency sessions are offered as

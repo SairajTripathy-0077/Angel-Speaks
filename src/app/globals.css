@@ -1,41 +1,18 @@
+/* Hallmark · shape: Index-First · genre: atmospheric · theme: brand · redesign: full · draw: 6e87b9
+ * paper: oklch(15.7% 0.015 355) · accent: oklch(73.7% 0.101 83) · display: Bodoni Moda · body: Jost · hero: Banner · nav: masthead (merged into the hero wordmark) · footer: mast · signature: the Angel Speaks wordmark set huge over gold ribbons, with the ₹2,400 offer set large beside the services
+ * axes: dark/high-contrast-serif/warm · posture: Banner · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E, no photographs yet; gold line art carries the imagery and the founder portrait is a slot */
+/* Hallmark · swap: draw's "next free times" became In person / Online (no availability data); "the room as a photograph" became gold line art (no photos, stock ruled out by the brief) */
+/* Hallmark · dropped #testimonials (sample quotes are invented, 46a), the stats band, the steps, the service marquee and the closing band · the owner asked for a brand-focused landing with far less text */
+/* Hallmark · dropped #glance, #how-title, #cta-title, {s.value}, the testimonial slider handlers (go, setI, setPaused), the steps and old service-list handlers (setActive) · their sections were removed with the owner's approval; services now open in place, collection scrolls in a rail */
+/* Hallmark · reworded "7–10 working days" to "7 to 10 working days" (terms) · 19 names the dash; the meaning is unchanged */
+/* Hallmark · waive 2b · .shimmer ramps one gold hue between --color-accent and --color-ink, no second hue · the owner asked for a royal gold title; the gradient is gold leaf catching light */
 @import "tailwindcss";
-
-@theme {
-  --color-noir: #120a0d;
-  --color-noir-2: #1b1014;
-  --color-wine: #3a1420;
-  --color-wine-deep: #5c1a2b;
-  --color-gold: #c9a45c;
-  --color-gold-soft: #e3c98f;
-  --color-ivory: #efe6d8;
-  --color-smoke: #a89d93;
-  --color-line: rgb(201 164 92 / 0.25);
-
-  --font-sans: var(--font-jost);
-  --font-display: var(--font-bodoni);
-}
+@import "./tokens.css";
+@import "./base.css" layer(base);
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5.5rem;
-}
-
-body {
-  background: var(--color-noir);
-  color: var(--color-ivory);
-  font-family: var(--font-sans);
-  font-size: 1.0625rem;
-  font-weight: 350;
-}
-
-::selection {
-  background: var(--color-gold);
-  color: var(--color-noir);
-}
-
-:focus-visible {
-  outline: 1px solid var(--color-gold-soft);
-  outline-offset: 4px;
 }
 
 @layer components {
@@ -44,182 +21,106 @@ body {
     min-height: 3rem;
     align-items: center;
     justify-content: center;
-    gap: 0.6rem;
-    border-radius: 2px;
-    padding: 0.75rem 1.6rem;
-    font-size: 0.95rem;
+    gap: var(--space-xs);
+    border-radius: var(--radius-pill);
+    padding: 0.8rem 1.8rem;
+    font-size: var(--text-md);
     font-weight: 500;
-    letter-spacing: 0.04em;
-    transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+    cursor: pointer;
+    transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
   }
-  .btn-gold {
-    background: var(--color-gold);
-    color: var(--color-noir);
-  }
-  .btn-gold:hover { background: var(--color-gold-soft); }
-  .btn-line {
-    border: 1px solid var(--color-gold);
-    color: var(--color-gold-soft);
-  }
-  .btn-line:hover { background: rgb(201 164 92 / 0.1); color: var(--color-ivory); }
+  .btn:active { transform: translateY(1px) scale(0.99); }
+  .btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; transition: none; }
+  .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; transform: none; }
+  .btn-gold { background: var(--color-accent); color: var(--color-accent-ink); }
+  .btn-gold:hover { background: var(--color-ink-2); }
+  .btn-line { border: 1px solid var(--color-accent); color: var(--color-ink-2); }
+  .btn-line:hover { background: color-mix(in oklab, var(--color-accent) 12%, transparent); color: var(--color-ink); }
 
-  /* Hairline gold frame with small corner marks */
+  /* soft rounded frame with a gold hairline and a faint glow */
   .frame {
     position: relative;
-    border: 1px solid var(--color-line);
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-card);
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-accent) 6%, transparent), 0 30px 80px -40px var(--color-glow);
   }
-  .frame::before,
-  .frame::after {
-    content: "";
-    position: absolute;
-    width: 14px;
-    height: 14px;
-    border-color: var(--color-gold);
-    pointer-events: none;
-  }
-  .frame::before { top: -1px; left: -1px; border-top: 1px solid; border-left: 1px solid; }
-  .frame::after { bottom: -1px; right: -1px; border-bottom: 1px solid; border-right: 1px solid; }
 
   .field {
-    margin-top: 0.5rem;
+    margin-top: var(--space-xs);
     display: block;
     min-height: 3rem;
     width: 100%;
-    border-radius: 2px;
-    border: 1px solid rgb(239 230 216 / 0.18);
-    background: var(--color-noir-2);
-    padding: 0 1rem;
-    color: var(--color-ivory);
+    border-radius: var(--radius-soft);
+    border: 1px solid color-mix(in oklab, var(--color-ink) 18%, transparent);
+    background: var(--color-paper);
+    padding: 0 var(--space-md);
+    color: var(--color-ink);
     color-scheme: dark;
+    transition: border-color var(--dur-short) var(--ease-out);
   }
-  .field::placeholder { color: rgb(168 157 147 / 0.7); }
-  .field:focus { border-color: var(--color-gold); outline: none; }
-  .field[aria-invalid="true"] { border-color: #e08a8a; }
+  .field:hover { border-color: color-mix(in oklab, var(--color-ink) 35%, transparent); }
+  .field:focus-visible { border-color: var(--color-accent); outline: 2px solid var(--color-focus); outline-offset: 1px; transition: none; }
+  .field::placeholder { color: var(--color-muted); }
+  .field[aria-invalid="true"] { border-color: var(--color-error); }
+  .field:disabled { background: var(--color-paper-2); color: var(--color-muted); cursor: not-allowed; border-style: dashed; }
 }
 
-/* The one entrance moment: the hero ornament draws outward */
-@keyframes draw {
-  from { transform: scaleX(0); }
-}
-.draw-line { animation: draw 1.2s cubic-bezier(0.6, 0, 0.2, 1) 0.2s both; }
+/* ── Motion: everything visible by default; hidden states only once .js is on <html> ── */
 
-@keyframes fade {
-  from { opacity: 0; }
-}
-
-/* Radix accordion */
-.acc-content { overflow: hidden; }
-.acc-content[data-state="open"] { animation: acc-down 0.3s ease-out; }
-.acc-content[data-state="closed"] { animation: acc-up 0.25s ease-out; }
-@keyframes acc-down { from { height: 0; } to { height: var(--radix-accordion-content-height); } }
-@keyframes acc-up { from { height: var(--radix-accordion-content-height); } to { height: 0; } }
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation-duration: 0.001ms !important;
-    transition-duration: 0.001ms !important;
-  }
-}
-
-/* ── Dynamic layer ───────────────────────────────────────── */
-
-/* Fade-up when a block scrolls into view (RevealObserver adds .in) */
-.reveal {
+/* blocks fade up into place (RevealObserver adds .in) */
+.js .reveal {
   opacity: 0;
   transform: translateY(18px);
-  transition: opacity 0.8s ease, transform 0.8s ease;
+  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
   transition-delay: var(--delay, 0ms);
 }
-.reveal.in { opacity: 1; transform: none; }
+.js .reveal.in { opacity: 1; transform: none; }
 
-/* Line art that draws itself */
-.draw path,
-.draw circle,
-.draw line {
+/* words or letters rise out of a mask, one after another */
+.rise .w { display: inline-block; overflow: hidden; padding-bottom: 0.08em; vertical-align: bottom; }
+.rise .w > span { display: inline-block; }
+.js .rise .w > span {
+  transform: translateY(105%);
+  transition: transform 1s var(--ease-out);
+  transition-delay: calc(var(--rise-delay, 0ms) + var(--i, 0) * var(--rise-step, 60ms));
+}
+.js .rise.in .w > span { transform: none; }
+
+/* gold strokes that draw on load (.draw) or when their block is revealed (.trace) */
+.js .draw path, .js .draw circle {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: stroke 2.4s cubic-bezier(0.6, 0, 0.2, 1) forwards;
+  animation: stroke 2.4s var(--ease-in-out) forwards;
   animation-delay: var(--d, 0s);
 }
 @keyframes stroke { to { stroke-dashoffset: 0; } }
-
-@keyframes spin-slow { to { transform: rotate(360deg); } }
-.spin-slow { animation: spin-slow 90s linear infinite; transform-origin: center; transform-box: fill-box; }
-
-@keyframes glow {
-  0%, 100% { opacity: 0.55; }
-  50% { opacity: 1; }
-}
-.glow { animation: glow 5s ease-in-out infinite; }
-
-/* Service-name band */
-@keyframes marquee { to { transform: translateX(-50%); } }
-.marquee { display: flex; width: max-content; animation: marquee 60s linear infinite; }
-.marquee:hover { animation-play-state: paused; }
-
-/* Hide scrollbar on swipe tracks */
-.no-scrollbar { scrollbar-width: none; }
-.no-scrollbar::-webkit-scrollbar { display: none; }
-
-@media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; }
-  .draw path, .draw circle, .draw line { stroke-dashoffset: 0; }
-  .marquee { animation: none; }
-}
-
-/* ── Gold line art ───────────────────────────────────────── */
-
-/* Strokes that trace in when their .reveal ancestor scrolls into view */
-.trace path,
-.trace circle {
+.js .trace path, .js .trace circle {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  transition: stroke-dashoffset 1.8s cubic-bezier(0.6, 0, 0.2, 1) 0.15s;
+  transition: stroke-dashoffset 1.8s var(--ease-in-out) 0.15s;
 }
-.reveal.in .trace path,
-.reveal.in .trace circle,
-.trace.in path,
-.trace.in circle { stroke-dashoffset: 0; }
+.js .reveal.in .trace path, .js .reveal.in .trace circle, .js .trace.in path, .js .trace.in circle { stroke-dashoffset: 0; }
 
-/* Faint tiled gold waves for section backgrounds */
+/* the brand seal turns slowly */
+@keyframes turn { to { transform: rotate(360deg); } }
+.turn { animation: turn 40s linear infinite; }
+
+/* faint gold waves behind a section */
 .bg-waves {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='48' viewBox='0 0 160 48'%3E%3Cg fill='none' stroke='%23c9a45c' stroke-opacity='0.09' stroke-width='1'%3E%3Cpath d='M0 12 C20 0 40 0 60 12 S100 24 120 12 S150 0 160 6'/%3E%3Cpath d='M0 36 C20 24 40 24 60 36 S100 48 120 36 S150 24 160 30'/%3E%3C/g%3E%3C/svg%3E");
+  background: var(--color-accent);
+  opacity: 0.08;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='48'%3E%3Cg fill='none' stroke='%23000'%3E%3Cpath d='M0 12 C20 0 40 0 60 12 S100 24 120 12 S150 0 160 6'/%3E%3Cpath d='M0 36 C20 24 40 24 60 36 S100 48 120 36 S150 24 160 30'/%3E%3C/g%3E%3C/svg%3E") repeat;
 }
-.fade-edges {
-  mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
-}
+.fade-edges { mask-image: linear-gradient(to bottom, transparent, var(--color-paper) 18%, var(--color-paper) 82%, transparent); }
 
-@media (prefers-reduced-motion: reduce) {
-  .trace path, .trace circle { stroke-dashoffset: 0; transition: none; }
-}
+/* panels opened by a switcher or an accordion fade in (no height animation) */
+@keyframes fade-in { from { opacity: 0; transform: translateY(6px); } }
+.fade-in { animation: fade-in var(--dur-long) var(--ease-out); }
 
-/* Hero sparkles drift and twinkle */
-@keyframes float {
-  0%, 100% { transform: translateY(0) scale(1); opacity: 0.25; }
-  50% { transform: translateY(-18px) scale(1.25); opacity: 1; }
-}
-.sparkle { font-size: 0.8rem; animation: float 7s ease-in-out infinite; animation-delay: var(--d, 0s); }
-
-/* Scroll cue: a drop of gold running down a hairline */
-@keyframes cue { from { transform: translateY(-100%); } to { transform: translateY(100%); } }
-.scroll-cue::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--color-gold);
-  animation: cue 1.8s cubic-bezier(0.6, 0, 0.2, 1) infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sparkle, .scroll-cue::after { animation: none; }
-}
-
-/* Product cards: pointer tilt + gold sheen that follows the cursor */
+/* product cards lean toward the pointer, a soft gold sheen follows it */
 .tilt {
   transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s;
-  transform-style: preserve-3d;
+  transition: transform var(--dur-long) var(--ease-out), border-color var(--dur-short) var(--ease-out);
 }
 .sheen { position: relative; overflow: hidden; }
 .sheen::after {
@@ -227,8 +128,116 @@ body {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(circle at var(--mx, 50%) 0%, rgb(227 201 143 / 0.16), transparent 55%);
+  background: radial-gradient(circle at var(--mx, 50%) 0%, color-mix(in oklab, var(--color-ink-2) 16%, transparent), transparent 55%);
   opacity: 0;
-  transition: opacity 0.4s;
+  transition: opacity var(--dur-long) var(--ease-out);
 }
 .sheen:hover::after { opacity: 1; }
+
+/* rails scroll sideways without a bar */
+.rail { scrollbar-width: none; scroll-snap-type: x mandatory; }
+.rail::-webkit-scrollbar { display: none; }
+.rail > * { scroll-snap-align: start; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal, .js .rise .w > span { opacity: 1; transform: none; transition: none; }
+  .js .draw path, .js .draw circle, .js .trace path, .js .trace circle { stroke-dashoffset: 0; animation: none; transition: none; }
+  .turn, .fade-in { animation: none; }
+  .tilt { transform: none; }
+}
+
+:root { --display-weight: 400; }
+
+/* ── Curves and mythic light ── */
+
+/* a band whose top and bottom edges bow like a page of an old book */
+.curved { border-radius: 50% / clamp(1.5rem, 5vw, 5rem); }
+.curved-top { border-radius: 50% 50% 0 0 / clamp(1.5rem, 5vw, 5rem) clamp(1.5rem, 5vw, 5rem) 0 0; }
+.arch { border-radius: var(--radius-arch); }
+
+/* the royal title: gold leaf light sliding across the letters */
+.shimmer {
+  background: linear-gradient(105deg, var(--color-accent) 15%, var(--color-ink-2) 35%, var(--color-ink) 45%, var(--color-ink-2) 55%, var(--color-accent) 75%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 7s linear infinite;
+}
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+
+/* letters arrive out of a blur (React Bits BlurText) */
+.blur-in .l { display: inline-block; }
+.js .blur-in .l {
+  opacity: 0;
+  filter: blur(14px);
+  transform: translateY(0.3em) scale(1.08);
+  transition: opacity 1.1s var(--ease-out), filter 1.1s var(--ease-out), transform 1.1s var(--ease-out);
+  transition-delay: calc(var(--rise-delay, 0ms) + var(--i, 0) * var(--rise-step, 60ms));
+}
+.js .blur-in.in .l { opacity: 1; filter: none; transform: none; }
+
+/* a bead of gold light running round a rounded box (Magic UI Border Beam) */
+@property --beam { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+.beam::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(from var(--beam), transparent 0 72%, var(--color-accent) 84%, var(--color-ink) 90%, transparent 96%);
+  mask: linear-gradient(var(--color-paper) 0 0) content-box exclude, linear-gradient(var(--color-paper) 0 0);
+  animation: beam 7s linear infinite;
+  pointer-events: none;
+}
+@keyframes beam { to { --beam: 360deg; } }
+
+/* the lamp: a cone of light falling on the title (Aceternity Lamp) */
+.lamp {
+  background: conic-gradient(from 180deg at 50% 0%, transparent 150deg, var(--color-glow) 180deg, transparent 210deg);
+  mask-image: radial-gradient(ellipse 60% 80% at 50% 0%, var(--color-paper) 30%, transparent 75%);
+}
+.halo { background: radial-gradient(closest-side, var(--color-glow), transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer, .beam::after { animation: none; }
+  .js .blur-in .l { opacity: 1; filter: none; transform: none; transition: none; }
+}
+
+/* ── Scroll-driven motion: native scroll timelines, so it costs no script and is skipped where unsupported ── */
+.float .l { display: inline-block; }
+.float .word { display: inline-block; white-space: nowrap; }
+@keyframes float-in { from { opacity: 0; transform: translateY(0.7em) rotate(8deg) scaleY(1.25); filter: blur(5px); } }
+@keyframes hero-out { to { opacity: 0; transform: translateY(-10vh) scale(0.94); filter: blur(6px); } }
+@keyframes grow-y { from { transform: scaleY(0); } }
+@keyframes orb-y { to { transform: translateY(calc(100vh - 14px)); } }
+@keyframes rail-x { to { transform: translateX(calc(-100% + 100cqw)); } }
+@keyframes rise-up { from { opacity: 0; transform: translateY(80px) scale(0.96); } }
+
+/* the gold thread down the page edge */
+.thread-fill { transform-origin: top; }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .float .l {
+      animation: float-in linear both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--i, 0) * 2.5%) cover calc(28% + var(--i, 0) * 2.5%);
+    }
+    .hero-out { animation: hero-out linear both; animation-timeline: view(); animation-range: exit 5% exit 90%; }
+    .spin-scroll { animation: turn linear both; animation-timeline: scroll(root); }
+    .thread-fill { animation: grow-y linear both; animation-timeline: scroll(root); }
+    .thread-orb { animation: orb-y linear both; animation-timeline: scroll(root); }
+    .scroll-rise { animation: rise-up linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+
+    /* desktop: the collection is pinned and glides sideways as you scroll down */
+    @media (min-width: 64rem) {
+      .rail-pin { height: 260vh; view-timeline-name: --rail; }
+      .rail-pin > .rail-stage { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-top: 5.5rem; container-type: inline-size; overflow: hidden; }
+      .rail-pin .rail-track { width: max-content; overflow: visible; animation: rail-x linear both; animation-timeline: --rail; animation-range: contain 0% contain 100%; }
+      .rail-pin .rail-track > li { width: 17.5rem; }
+      .rail-pin .rail-arrows { display: none; }
+    }
+  }
+}

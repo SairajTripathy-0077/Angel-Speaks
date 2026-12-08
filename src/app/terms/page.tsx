@@ -36,7 +36,7 @@ export default function Page() {
         <li>Cancellations made at least 24 hours before the appointment receive a refund of the fee paid.</li>
         <li>Cancellations within 24 hours, or missed appointments, are not refundable, but may be rescheduled once at our discretion.</li>
         <li>Once a consultation has taken place the fee is not refundable.</li>
-        <li>Refunds are made to the original payment method within 7–10 working days.</li>
+        <li>Refunds are made to the original payment method within 7 to 10 working days.</li>
       </ul>
       <h2>Products</h2>
       <p>Products are sold by enquiry. Price, availability and delivery are confirmed with you on WhatsApp before purchase.</p>

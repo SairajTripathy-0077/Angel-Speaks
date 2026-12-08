@@ -15,18 +15,14 @@ export interface Service {
 
 export const nav = [
   { label: "Services", href: "#services" },
-  { label: "Shop", href: "#collection" },
-  { label: "About", href: "#about" },
-  { label: "FAQ", href: "#faq" },
+  { label: "Founder", href: "#about" },
+  { label: "Collection", href: "#collection" },
   { label: "Visit", href: "#visit" },
-  { label: "Contact", href: "#contact" },
 ];
 
 export const hero = {
-  subline: "India's 1st Angel Card Creator",
-  title: "Angelic guidance for love, abundance and harmony",
-  body:
-    "Personal consultations in Bhubaneswar or online. Angelic guidance, numerology, Lal Kitab and Vastu, with simple remedies you can follow at home.",
+  subline: "India's first angel card creator",
+  title: "Angelic guidance for love, abundance and harmony.",
 };
 
 export const consultation = {

@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Bodoni_Moda, Jost } from "next/font/google";
+import { Bodoni_Moda, Cinzel_Decorative, Jost } from "next/font/google";
 import { site } from "@/config/site";
 import RevealObserver from "@/components/RevealObserver";
 import { MotionRoot } from "@/components/motion";
 import "./globals.css";
 
 const jost = Jost({ variable: "--font-jost", subsets: ["latin"], display: "swap" });
+const royal = Cinzel_Decorative({ variable: "--font-cinzel", subsets: ["latin"], weight: ["400", "700", "900"], display: "swap" });
 const bodoni = Bodoni_Moda({ variable: "--font-bodoni", subsets: ["latin"], style: ["normal", "italic"], display: "swap" });
 
 const title = "Angel Speaks | Angelic Guidance, Numerology & Vastu in Bhubaneswar";
@@ -23,13 +24,17 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description },
 };
 
-export const viewport: Viewport = { themeColor: "#120a0d", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#120a0d" /* = --color-paper; metadata needs a literal */, colorScheme: "dark" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${jost.variable} ${bodoni.variable} antialiased`}>
+    <html lang="en" className={`${jost.variable} ${bodoni.variable} ${royal.variable}`} suppressHydrationWarning>
+      <head>
+        {/* hidden-until-revealed styles only apply when scripting runs */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body className="min-h-screen">
-        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-gold focus:px-4 focus:py-2 focus:text-noir">
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-ink">
           Skip to content
         </a>
         <MotionRoot>{children}</MotionRoot>

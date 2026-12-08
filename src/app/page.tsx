@@ -1,19 +1,15 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Services from "@/components/Services";
-import HowItWorks from "@/components/HowItWorks";
-import Stats from "@/components/Stats";
-import Marquee from "@/components/Marquee";
-import CtaBand from "@/components/CtaBand";
 import About from "@/components/About";
 import Products from "@/components/Products";
-import Testimonials from "@/components/Testimonials";
 import Faq from "@/components/Faq";
 import Visit from "@/components/Visit";
 import BookingForm from "@/components/BookingForm";
 import Footer from "@/components/Footer";
 import Actions from "@/components/Actions";
-import { site } from "@/config/site";
+import Thread from "@/components/Thread";
+import { site, filled } from "@/config/site";
 import { faqs, services } from "@/content/en";
 
 const jsonLd = [
@@ -36,7 +32,7 @@ const jsonLd = [
     },
     geo: { "@type": "GeoCoordinates", latitude: site.geo.lat, longitude: site.geo.lng },
     openingHours: site.openingHoursSchema,
-    sameAs: [...Object.values(site.social), site.googleBusinessProfile],
+    sameAs: [...Object.values(site.social), site.googleBusinessProfile].filter(filled),
     founder: { "@type": "Person", name: site.founder.name },
     hasOfferCatalog: {
       "@type": "OfferCatalog",
@@ -62,20 +58,16 @@ export default function Home() {
       <Header />
       <main id="main">
         <Hero />
-        <Stats />
         <Services />
-        <Marquee />
-        <HowItWorks />
         <About />
         <Products />
-        <Testimonials />
         <Faq />
-        <CtaBand />
         <Visit />
         <BookingForm />
       </main>
       <Footer />
       <Actions />
+      <Thread />
     </>
   );
 }

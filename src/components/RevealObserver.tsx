@@ -16,7 +16,7 @@ export default function RevealObserver() {
         }),
       { rootMargin: "0px 0px -10% 0px" },
     );
-    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+    document.querySelectorAll(".reveal, .rise, .trace, .blur-in").forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, [path]);
   return null;

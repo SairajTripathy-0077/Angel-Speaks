@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { CheckCircle2, Mail, Phone, Send } from "lucide-react";
 import { services } from "@/content/en";
-import { site, waLink, formatINR } from "@/config/site";
-import { SectionHeading, Corners, WhatsAppIcon } from "./ui";
+import { site, waLink, formatINR, filled } from "@/config/site";
+import { SectionHeading, WhatsAppIcon } from "./ui";
 
 const serviceOptions = ["Personal Consultation", ...services.map((s) => s.name)];
 
@@ -101,48 +101,45 @@ export default function BookingForm() {
 
   const err = (k: keyof Fields) =>
     errors[k] ? (
-      <span id={`e-${k}`} className="mt-1.5 block text-sm text-[#eaa0a0]">
+      <span id={`e-${k}`} className="mt-1.5 block text-sm text-error">
         {errors[k]}
       </span>
     ) : null;
   const aria = (k: keyof Fields) => ({ "aria-invalid": !!errors[k], "aria-describedby": errors[k] ? `e-${k}` : undefined });
   
   return (
-    <section id="contact" className="relative isolate bg-noir-2 py-24 md:py-32">
+    <section id="contact" className="curved relative isolate overflow-hidden bg-paper-2 py-[calc(var(--section-gap-s)+2rem)]">
       <div aria-hidden="true" className="bg-waves fade-edges absolute inset-0 -z-10" />
-      <div className="relative mx-auto grid max-w-6xl gap-10 px-5 lg:grid-cols-[0.8fr_1.2fr]">
+      <div className="container grid gap-[var(--space-2xl)] lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]">
         <div>
-          <SectionHeading
-            center={false}
-            title="Book your consultation"
-            intro={`Consultations are ${formatINR(site.consultationFee)} and include a range of remedial measures. We'll confirm your slot by phone or WhatsApp.`}
-          />
-          <ul className="-mt-6 space-y-1 text-ivory lg:text-left">
+          <SectionHeading align="start" title="Book a consultation" intro={`${formatINR(site.consultationFee)}, remedies included. We confirm your time on WhatsApp.`} />
+          <ul className="-mt-6 space-y-1 text-ink">
             <li>
-              <a href={waLink()} target="_blank" rel="noopener noreferrer" className="flex min-h-12 items-center justify-center gap-3 hover:text-gold-soft lg:justify-start">
-                <WhatsAppIcon width={18} height={18} className="text-gold" /> Chat on WhatsApp
+              <a href={waLink()} target="_blank" rel="noopener noreferrer" className="flex min-h-12 items-center gap-3 no-underline hover:text-ink-2">
+                <WhatsAppIcon width={18} height={18} className="text-accent" /> Chat on WhatsApp
               </a>
             </li>
+            {filled(site.phone) && (
             <li>
-              <a href={site.phoneHref} className="flex min-h-12 items-center justify-center gap-3 hover:text-gold-soft lg:justify-start">
-                <Phone size={18} strokeWidth={1.25} className="text-gold" aria-hidden="true" /> {site.phone}
-              </a>
-            </li>
+                <a href={site.phoneHref} className="flex min-h-12 items-center gap-3 no-underline hover:text-ink-2">
+                  <Phone size={18} strokeWidth={1.25} className="text-accent" aria-hidden="true" /> {site.phone}
+                </a>
+              </li>
+            )}
             <li>
-              <a href={`mailto:${site.email}`} className="flex min-h-12 items-center justify-center gap-3 hover:text-gold-soft lg:justify-start">
-                <Mail size={18} strokeWidth={1.25} className="text-gold" aria-hidden="true" /> {site.email}
+              <a href={`mailto:${site.email}`} className="flex min-h-12 items-center gap-3 no-underline hover:text-ink-2">
+                <Mail size={18} strokeWidth={1.25} className="text-accent" aria-hidden="true" /> {site.email}
               </a>
             </li>
           </ul>
         </div>
 
-        <div className="frame reveal relative bg-noir p-6 sm:p-12">
-          <Corners className="opacity-70" />
+        <div className="frame beam reveal relative bg-paper p-6 sm:p-12">
           {status === "sent" ? (
             <div role="status" className="py-16 text-center">
-              <CheckCircle2 className="mx-auto text-gold" size={48} strokeWidth={1} aria-hidden="true" />
-              <h3 className="mt-4 font-display text-3xl text-ivory">Thank you, your request is in.</h3>
-              <p className="mt-2 text-smoke">We will contact you shortly to confirm your consultation.</p>
+              <CheckCircle2 className="mx-auto text-accent" size={48} strokeWidth={1} aria-hidden="true" />
+              <h3 className="mt-4 font-display text-3xl text-ink">Thank you, your request is in.</h3>
+              <p className="mt-2 text-muted">We will contact you shortly to confirm your consultation.</p>
               <button type="button" onClick={() => setStatus("idle")} className="btn btn-line mt-6">
                 Send another request
               </button>
@@ -152,22 +149,22 @@ export default function BookingForm() {
               {/* honeypot: hidden from people, bots fill it */}
               <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
 
-              <label className="text-sm text-smoke">
+              <label className="text-sm text-muted">
                 Name *
                 <input id="f-name" name="name" autoComplete="name" className={field} {...aria("name")} />
                 {err("name")}
               </label>
-              <label className="text-sm text-smoke">
+              <label className="text-sm text-muted">
                 Phone *
                 <input name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="+91 98xxx xxxxx" className={field} {...aria("phone")} />
                 {err("phone")}
               </label>
-              <label className="text-sm text-smoke sm:col-span-2">
+              <label className="text-sm text-muted sm:col-span-2">
                 Email (optional)
                 <input name="email" type="email" autoComplete="email" className={field} {...aria("email")} />
                 {err("email")}
               </label>
-              <label className="text-sm text-smoke sm:col-span-2">
+              <label className="text-sm text-muted sm:col-span-2">
                 Service *
                 <select name="service" value={service} onChange={(e) => setService(e.target.value)} className={field} {...aria("service")}>
                   <option value="">Choose a service</option>
@@ -178,37 +175,37 @@ export default function BookingForm() {
                 {err("service")}
               </label>
               <fieldset className="sm:col-span-2" {...aria("mode")}>
-                <legend className="text-sm text-smoke">Mode *</legend>
+                <legend className="text-sm text-muted">Mode *</legend>
                 <div className="mt-2 grid grid-cols-2 gap-3">
                   {["In person", "Online"].map((m) => (
-                    <label key={m} className="flex min-h-12 cursor-pointer items-center gap-3 rounded-[2px] border border-ivory/20 bg-noir-2 px-4 text-ivory has-[:checked]:border-gold has-[:checked]:bg-gold/10">
-                      <input type="radio" name="mode" value={m} className="accent-[#c9a45c]" /> {m}
+                    <label key={m} className="flex min-h-12 cursor-pointer items-center gap-3 rounded-[var(--radius-pill)] border border-rule bg-paper-2 px-5 text-ink has-[:checked]:border-accent has-[:checked]:bg-paper-3">
+                      <input type="radio" name="mode" value={m} className="accent-accent" /> {m}
                     </label>
                   ))}
                 </div>
                 {err("mode")}
               </fieldset>
-              <label className="text-sm text-smoke">
+              <label className="text-sm text-muted">
                 Preferred date *
                 <input name="date" type="date" className={field} {...aria("date")} />
                 {err("date")}
               </label>
-              <label className="text-sm text-smoke">
+              <label className="text-sm text-muted">
                 Preferred time
                 <input name="time" type="time" className={field} />
               </label>
-              <label className="text-sm text-smoke sm:col-span-2">
+              <label className="text-sm text-muted sm:col-span-2">
                 Message
                 <textarea name="message" rows={4} className={`${field} py-3`} placeholder="Anything you'd like us to know" />
               </label>
 
               {status === "error" && (
-                <p role="alert" className="text-sm text-[#eaa0a0] sm:col-span-2">
+                <p role="alert" className="text-sm text-error sm:col-span-2">
                   Sorry, something went wrong sending your request. Please try again or send it on WhatsApp.
                 </p>
               )}
               {!site.web3formsKey && (
-                <p className="text-xs text-smoke sm:col-span-2">Your request will open in WhatsApp to send.</p>
+                <p className="text-xs text-muted sm:col-span-2">Your request will open in WhatsApp to send.</p>
               )}
 
               <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row">

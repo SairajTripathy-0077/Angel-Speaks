@@ -1,35 +1,34 @@
-import { site, mapEmbedUrl, directionsUrl, openInMapsUrl } from "@/config/site";
-import { SectionHeading, Corners } from "./ui";
+import { site, mapEmbedUrl, directionsUrl, openInMapsUrl, filled } from "@/config/site";
+import { SectionHeading } from "./ui";
 
 export default function Visit() {
   const a = site.address;
   const rows: [string, React.ReactNode][] = [
-    ["Address", <>{a.street}<br />{a.locality}, {a.region} {a.postalCode}</>],
+    ["Address", <>{filled(a.street) && <>{a.street}<br /></>}{a.locality}, {a.region}{filled(a.postalCode) && ` ${a.postalCode}`}</>],
     ["Hours", site.openingHours],
-    ["Phone", <a key="p" href={site.phoneHref} className="underline-offset-4 hover:underline">{site.phone}</a>],
   ];
+  if (filled(site.phone)) rows.push(["Phone", <a key="p" href={site.phoneHref} className="hover:text-ink-2">{site.phone}</a>]);
   return (
-    <section id="visit" className="relative isolate overflow-hidden py-24 md:py-32">
-      <div className="mx-auto max-w-6xl px-5">
-        <SectionHeading title="Visit us" ghost="Bhubaneswar" intro="Consultations are by appointment only. Please book before visiting." />
-        <div className="grid gap-10 md:grid-cols-[1fr_1.5fr]">
+    <section id="visit" aria-labelledby="visit-title" className="py-[var(--section-gap-s)]">
+      <div className="container">
+        <SectionHeading id="visit-title" title="Visit" intro="By appointment only. Please book before you come." />
+        <div className="grid gap-[var(--space-2xl)] md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]">
           <div className="reveal flex flex-col">
             <dl className="space-y-6">
               {rows.map(([k, v]) => (
                 <div key={k}>
-                  <dt className="font-display text-lg text-gold italic">{k}</dt>
-                  <dd className="mt-1 text-ivory">{v}</dd>
+                  <dt className="font-display text-lg text-accent italic">{k}</dt>
+                  <dd className="mt-1 text-ink">{v}</dd>
                 </div>
               ))}
             </dl>
             <div className="mt-10 flex flex-col gap-3">
-              <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-gold">Get directions</a>
-              <a href={openInMapsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-line">Open in Google Maps</a>
+              <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-gold no-underline">Get directions</a>
+              <a href={openInMapsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-line no-underline">Open in Google Maps</a>
             </div>
           </div>
-          <div className="frame reveal relative p-3 sm:p-4">
-            <Corners className="opacity-70" />
-            <div className="relative aspect-[4/3] overflow-hidden">
+          <div className="frame arch reveal relative p-3 sm:p-4">
+            <div className="arch relative aspect-[4/3] overflow-hidden">
               <iframe
                 src={mapEmbedUrl}
                 title="Map showing the Angel Speaks location in Bhubaneswar"

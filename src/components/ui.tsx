@@ -1,23 +1,49 @@
-import type { ReactNode, SVGProps } from "react";
-import { SplitText, GhostWord } from "./motion";
+import { Fragment, type CSSProperties, type ReactNode, type SVGProps } from "react";
 
 const STAR = "M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0Z";
 
+export function Star(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
+      <path d={STAR} />
+    </svg>
+  );
+}
+
+// Text that rises out of a mask word by word (or letter by letter) when revealed.
+// Server-rendered and visible without script; the hidden state needs html.js.
+export function Rise({ text, by = "word", delay = 0, step, className = "" }: { text: string; by?: "word" | "letter"; delay?: number; step?: number; className?: string }) {
+  const parts = by === "word" ? text.split(" ") : [...text];
+  return (
+    <span className={`rise ${className}`} style={{ "--rise-delay": `${delay}ms`, ...(step ? { "--rise-step": `${step}ms` } : {}) } as CSSProperties}>
+      <span className="visually-hidden">{text}</span>
+      <span aria-hidden="true">
+        {parts.map((p, i) => (
+          <Fragment key={i}>
+            <span className="w">
+              <span style={{ "--i": i } as CSSProperties}>{p === " " ? " " : p}</span>
+            </span>
+            {by === "word" && i < parts.length - 1 ? " " : ""}
+          </Fragment>
+        ))}
+      </span>
+    </span>
+  );
+}
+
 // Left half of the curvy flourish; mirrored for the right.
 const FLOURISH_HALF = [
-  "M104 16 C90 16 74 25 54 19 C40 15 26 16 4 16", // flowing stem
-  "M90 17.5 C86 8 74 5 69.5 11 C66 16 71.5 20 75 16.5 C77 14 74.5 11.5 72.5 13", // spiral curl
-  "M58 20.5 C56 27 48 29 44.5 24.5", // small leaf
-  "M36 15.5 C33 10 26 9 23 12.5", // small upper curl
+  "M104 16 C90 16 74 25 54 19 C40 15 26 16 4 16",
+  "M90 17.5 C86 8 74 5 69.5 11 C66 16 71.5 20 75 16.5 C77 14 74.5 11.5 72.5 13",
+  "M58 20.5 C56 27 48 29 44.5 24.5",
+  "M36 15.5 C33 10 26 9 23 12.5",
 ];
 
-// Gold curvy flourish around a star. `trigger`: "view" traces in when its
-// .reveal ancestor scrolls into view; "load" draws on page load.
-export function Ornament({ className = "", trigger = "view", animate }: { className?: string; trigger?: "view" | "load"; animate?: boolean }) {
-  const mode = animate || trigger === "load" ? "draw" : "trace";
+// Gold curvy flourish around a star. "view" traces in when scrolled to; "load" draws at once.
+export function Ornament({ className = "", trigger = "view" }: { className?: string; trigger?: "view" | "load" }) {
   return (
-    <div aria-hidden="true" className={`flex justify-center text-gold ${mode === "trace" ? "reveal" : ""} ${className}`}>
-      <svg viewBox="0 0 232 32" className={`h-7 w-56 sm:h-8 sm:w-64 ${mode}`} fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round">
+    <div aria-hidden="true" className={`flex justify-center text-accent ${className}`}>
+      <svg viewBox="0 0 232 32" className={`h-7 w-56 sm:h-8 sm:w-64 ${trigger === "load" ? "draw" : "trace"}`} fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round">
         {[1, -1].map((side) => (
           <g key={side} transform={side === 1 ? undefined : "translate(232 0) scale(-1 1)"}>
             {FLOURISH_HALF.map((d) => (
@@ -33,13 +59,13 @@ export function Ornament({ className = "", trigger = "view", animate }: { classN
   );
 }
 
-// Curly filigree for frame corners. Put inside a `relative` box.
+// Curly filigree for the corners of a `relative` box.
 const FILIGREE = [
-  "M1 70 C1 38 16 14 50 3", // outer sweep
-  "M50 3 C61 -1 69 6 63.5 12 C60 15.5 54.5 12.5 57.5 9", // end curl
-  "M1 70 C-1 82 8 87 12 80.5 C14.5 76.5 10 73.5 7.5 76.5", // base curl
-  "M10 52 C14 34 26 22 42 16", // inner sweep
-  "M26 30 C22 24 26 18 31 20", // small curl
+  "M1 70 C1 38 16 14 50 3",
+  "M50 3 C61 -1 69 6 63.5 12 C60 15.5 54.5 12.5 57.5 9",
+  "M1 70 C-1 82 8 87 12 80.5 C14.5 76.5 10 73.5 7.5 76.5",
+  "M10 52 C14 34 26 22 42 16",
+  "M26 30 C22 24 26 18 31 20",
 ];
 export function Corners({ className = "" }: { className?: string }) {
   const pos = ["top-2 left-2", "top-2 right-2 -scale-x-100", "bottom-2 left-2 -scale-y-100", "bottom-2 right-2 -scale-100"];
@@ -50,7 +76,7 @@ export function Corners({ className = "" }: { className?: string }) {
           key={p}
           aria-hidden="true"
           viewBox="-4 -4 76 96"
-          className={`pointer-events-none absolute h-14 w-11 text-gold/70 sm:h-20 sm:w-16 ${p} ${className}`}
+          className={`pointer-events-none absolute h-14 w-11 text-accent/70 sm:h-20 sm:w-16 ${p} ${className}`}
           fill="none"
           stroke="currentColor"
           strokeWidth="1"
@@ -65,27 +91,37 @@ export function Corners({ className = "" }: { className?: string }) {
   );
 }
 
-export function SectionHeading({
-  title,
-  intro,
-  id,
-  center = true,
-  ghost,
-}: {
-  title: string;
-  intro?: ReactNode;
-  id?: string;
-  center?: boolean;
-  ghost?: string; // huge outlined word drifting behind the heading
-}) {
+// Letters float up and settle as the heading scrolls into view (React Bits ScrollFloat, in CSS).
+export function Float({ text, className = "" }: { text: string; className?: string }) {
+  let n = 0;
   return (
-    <div className={`relative mb-16 ${center ? "mx-auto max-w-3xl text-center" : "max-w-2xl text-center lg:text-left"}`}>
-      {ghost && <GhostWord word={ghost} className="top-1/2 -translate-y-[60%]" />}
-      <h2 id={id} className="font-display text-[2.6rem] leading-[1.05] text-ivory sm:text-6xl">
-        <SplitText text={title} />
+    <span className={`float ${className}`}>
+      <span className="visually-hidden">{text}</span>
+      <span aria-hidden="true">
+        {text.split(" ").map((w, wi, all) => (
+          <Fragment key={wi}>
+            <span className="word">
+              {[...w].map((ch, ci) => (
+                <span key={ci} className="l" style={{ "--i": n++ } as CSSProperties}>{ch}</span>
+              ))}
+            </span>
+            {wi < all.length - 1 ? " " : ""}
+          </Fragment>
+        ))}
+      </span>
+    </span>
+  );
+}
+
+export function SectionHeading({ title, intro, id, align = "center" }: { title: string; intro?: ReactNode; id?: string; align?: "center" | "start" }) {
+  const c = align === "center";
+  return (
+    <div className={`mb-10 md:mb-12 ${c ? "mx-auto max-w-3xl text-center" : "max-w-2xl"}`}>
+      <h2 id={id} className={`text-ink ${c ? "mx-auto" : ""}`}>
+        <Float text={title} />
       </h2>
-      <Ornament className={`mt-5 ${center ? "" : "lg:justify-start"}`} />
-      {intro && <p className={`reveal mx-auto mt-5 max-w-xl text-lg leading-relaxed text-smoke ${center ? "" : "lg:mx-0"}`}>{intro}</p>}
+      <Ornament className={`mt-5 ${c ? "" : "justify-start"}`} />
+      {intro && <p className={`reveal mt-5 text-lead text-muted ${c ? "mx-auto" : ""}`}>{intro}</p>}
     </div>
   );
 }

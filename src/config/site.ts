@@ -46,3 +46,6 @@ export const waLink = (text = "Hi, I'd like to book a consultation at Angel Spea
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
 
 export const formatINR = (n: number) => `₹${n.toLocaleString("en-IN")}`;
+
+// False while a value is still a TODO placeholder, so the page never shows one.
+export const filled = (v: string) => !/TODO|XXXX|0000000000/.test(v);

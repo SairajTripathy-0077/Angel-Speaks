@@ -1,53 +1,52 @@
 import Image from "next/image";
-import { about } from "@/content/en";
 import { site } from "@/config/site";
-import { Ornament } from "./ui";
-import { ScrollWords, Parallax, SplitText } from "./motion";
+import { Ornament, Rise, Star } from "./ui";
+import { Parallax } from "./motion";
 
-const fill = (t: string) => t.replaceAll("{founder}", site.founder.name).replaceAll("{years}", site.founder.yearsOfExperience);
+// years shows only once it is filled in site.ts
+const years = Number(site.founder.yearsOfExperience);
 
 export default function About() {
   return (
-    <section id="about" className="relative isolate overflow-hidden py-24 md:py-32">
-      {/* the opening line, lit word by word as you read */}
-      <div className="mx-auto mb-20 max-w-5xl px-5 text-center">
-        <p className="reveal mb-6 font-display text-lg text-gold italic">Our story</p>
-        <ScrollWords text={fill(about.paragraphs[0])} className="font-display text-3xl leading-snug text-ivory sm:text-5xl sm:leading-[1.15]" />
-      </div>
-      <div className="mx-auto grid max-w-5xl items-center gap-14 px-5 md:grid-cols-[0.8fr_1fr]">
-        {/* arched portrait frame */}
-        <Parallax distance={40} className="reveal relative mx-auto w-full max-w-xs">
-          {/* outer arch in gold line with curls at its feet */}
-          <svg aria-hidden="true" viewBox="0 0 240 330" className="trace absolute -inset-x-6 -top-6 h-[calc(100%+3rem)] w-[calc(100%+3rem)] text-gold/60" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round">
+    <section id="about" aria-labelledby="about-title" className="curved relative isolate overflow-hidden bg-paper-2 py-[calc(var(--section-gap-s)+2rem)]">
+      <div aria-hidden="true" className="bg-waves fade-edges absolute inset-0 -z-10" />
+      <div className="container grid items-center gap-[var(--space-3xl)] md:grid-cols-[minmax(0,4fr)_minmax(0,6fr)]">
+        <Parallax distance={36} className="reveal relative mx-auto w-full max-w-[17rem] sm:max-w-xs">
+          {/* the arch, drawn in gold, with curls at its feet */}
+          <svg aria-hidden="true" viewBox="0 0 240 330" className="trace absolute -top-6 -left-6 h-[calc(100%+3rem)] w-[calc(100%+3rem)] text-accent/60" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round">
             <path d="M8 318 L8 120 A112 112 0 0 1 232 120 L232 318" pathLength={1} />
             <path d="M8 318 C8 330 24 330 22 318 C21 312 14 313 15 318" pathLength={1} />
             <path d="M232 318 C232 330 216 330 218 318 C219 312 226 313 225 318" pathLength={1} />
             <path d="M96 14 C104 2 136 2 144 14" pathLength={1} />
           </svg>
-          <div className="relative aspect-[3/4] overflow-hidden rounded-t-full border border-gold/50 bg-gradient-to-b from-wine to-noir-2 p-2">
-            <div className="relative h-full overflow-hidden rounded-t-full">
-              {site.founder.photo ? (
-                <Image src={site.founder.photo} alt={`${site.founder.name}, founder of ${site.name}`} fill sizes="320px" className="object-cover" />
-              ) : (
-                <div className="grid h-full place-items-center bg-wine/60 text-center">
-                  <span className="font-display text-7xl text-gold/70">{site.founder.name.charAt(0)}</span>
-                </div>
-              )}
-            </div>
+          <div data-slot="founder" data-alt={`${site.founder.name}, founder of ${site.name}`} className="relative aspect-[3/4] rounded-t-full border border-accent/50">
+            {site.founder.photo ? (
+              <Image src={site.founder.photo} alt={`${site.founder.name}, founder of ${site.name}`} fill sizes="(min-width: 768px) 384px, 90vw" className="rounded-t-full object-cover" />
+            ) : (
+              // until a photo is added: the founder's initials set in the arch, drawn in gold
+              <span className="absolute inset-0 flex flex-col items-center justify-center gap-4 rounded-t-full bg-[radial-gradient(circle_at_50%_38%,var(--color-wine-deep),var(--color-paper-3)_45%,var(--color-paper)_100%)]">
+                <Star className="h-6 w-6 text-accent" />
+                <span className="font-display text-[clamp(4rem,9vw,6.5rem)] leading-none text-ink-2 italic">
+                  {site.founder.name.split(" ").map((w) => w.charAt(0)).join("")}
+                </span>
+                <span aria-hidden="true" className="h-px w-16 bg-accent/60" />
+              </span>
+            )}
           </div>
         </Parallax>
-        <div>
-          <h2 className="font-display text-4xl text-ivory sm:text-5xl">
-            <SplitText text={about.heading} />
+
+        <div className="text-center md:text-left">
+          <h2 id="about-title" className="max-w-none text-[clamp(2.75rem,6vw,5.5rem)] text-ink">
+            <Rise text={site.founder.name} />
           </h2>
-          <Ornament className="mt-5 justify-start" />
-          <div className="reveal mt-6 max-w-prose space-y-4 text-lg leading-relaxed text-smoke">
-            {about.paragraphs.slice(1).map((p) => (
-              <p key={p}>{fill(p)}</p>
-            ))}
-          </div>
-          <p className="reveal mt-8 border-l border-gold pl-5 font-display text-2xl leading-snug text-gold-soft italic">&ldquo;The angels speak softly. My work is to help you hear them.&rdquo;</p>
-          <p className="mt-2 text-smoke">{site.founder.name}, founder</p>
+          <Ornament className="mt-5 md:justify-start" />
+          <p className="reveal mx-auto mt-6 max-w-[34ch] text-lead text-ink-2 md:mx-0">
+            Founder of {site.name}, and creator of India&apos;s first angel card decks, Catch That Sign and Animal Whispers
+            {Number.isFinite(years) ? `, with ${years} years of practice.` : "."}
+          </p>
+          <a href="#contact" className="btn btn-line reveal mt-8 no-underline">
+            Book a consultation with {site.founder.name.split(" ")[0]}
+          </a>
         </div>
       </div>
     </section>
