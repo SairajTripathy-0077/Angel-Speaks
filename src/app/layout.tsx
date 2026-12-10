@@ -18,6 +18,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: title, template: "%s | Angel Speaks" },
   description,
+  verification: { google: "zet_jY-OxhpFwYubt_1j9bp7NI-tTbxEk4WNIxR-rJ0" },
   keywords: ["angel cards Bhubaneswar", "numerology in Bhubaneswar", "Vastu consultant Odisha", "angelic name", "Lal Kitab astrology"],
   alternates: { canonical: "/" },
   openGraph: { type: "website", url: "/", siteName: site.name, title, description, locale: "en_IN" },
