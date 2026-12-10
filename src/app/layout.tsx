@@ -10,17 +10,38 @@ const jost = Jost({ variable: "--font-jost", subsets: ["latin"], display: "swap"
 const royal = Cinzel_Decorative({ variable: "--font-cinzel", subsets: ["latin"], weight: ["400", "700", "900"], display: "swap" });
 const bodoni = Bodoni_Moda({ variable: "--font-bodoni", subsets: ["latin"], style: ["normal", "italic"], display: "swap" });
 
-const title = "Angel Speaks | Angelic Guidance, Numerology & Vastu in Bhubaneswar";
+const title = "Angel Speaks | Angel Card Reading, Numerology & Vastu in Bhubaneswar";
 const description =
-  "India's 1st Angel Card Creator. Personal consultations in Bhubaneswar and online: angelic name, Lal Kitab astrology, Pythagorean numerology and Vastu guidance. ₹2,400 per consultation.";
+  "Angel Speaks, India's 1st Angel Card Creator. Angel card readings, angelic name, Lal Kitab astrology, numerology, Vastu and chakra balancing in Bhubaneswar, Odisha and online.";
+
+// Search engines mostly ignore meta keywords; they help a little on Bing and keep the target phrases in one place.
+const keywords = [
+  "Angel Speaks", "Angel Speaks Bhubaneswar", "Angel Speaks Odisha", "angelspeaks",
+  "India's first angel card creator", "angel card creator India", "angel cards India", "angel oracle cards",
+  "angel card reading Bhubaneswar", "angel card reader Odisha", "online angel card reading", "angel guidance",
+  "Catch That Sign angel cards", "Animal Whispers card deck", "angelic name", "angel name numerology",
+  "Lal Kitab astrology Bhubaneswar", "Lal Kitab remedies", "astrologer in Bhubaneswar",
+  "Pythagorean numerology", "numerologist in Bhubaneswar", "name numerology", "birth date numerology",
+  "Vastu consultant Bhubaneswar", "Vastu for home", "Vastu for office", "Kua number", "Vastu Odisha",
+  "business growth rituals", "marriage and relationship guidance", "kundalini jagruti", "chakra balancing Bhubaneswar",
+  "energy balancing", "quantum frequency wellness", "spiritual guidance Bhubaneswar", "spiritual consultant Odisha",
+  "angel tees", "intention perfume", "Bhubaneswar", "Cuttack", "Odisha",
+];
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: title, template: "%s | Angel Speaks" },
   description,
   verification: { google: "zet_jY-OxhpFwYubt_1j9bp7NI-tTbxEk4WNIxR-rJ0" },
-  keywords: ["angel cards Bhubaneswar", "numerology in Bhubaneswar", "Vastu consultant Odisha", "angelic name", "Lal Kitab astrology"],
+  keywords,
+  applicationName: site.name,
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  publisher: site.name,
+  category: "Spiritual guidance",
   alternates: { canonical: "/" },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+  other: { "geo.region": "IN-OR", "geo.placename": "Bhubaneswar", "geo.position": `${site.geo.lat};${site.geo.lng}`, ICBM: `${site.geo.lat}, ${site.geo.lng}` },
   openGraph: { type: "website", url: "/", siteName: site.name, title, description, locale: "en_IN" },
   twitter: { card: "summary_large_image", title, description },
 };

@@ -6,7 +6,10 @@
 export const site = {
   name: "Angel Speaks",
   tagline: "India's 1st Angel Card Creator",
-  url: "https://angelspeaks.in", // TODO: final domain
+  // Canonical domain: set NEXT_PUBLIC_SITE_URL once a custom domain is live; Vercel's production URL otherwise.
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://angelspeaks.in"),
   founder: {
     name: "Chintoo Mohanty", // TODO: confirm public name with client
     photo: "", // TODO: e.g. "/images/founder.webp" (put file in /public/images)

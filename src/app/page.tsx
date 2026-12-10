@@ -12,46 +12,70 @@ import Actions from "@/components/Actions";
 import Thread from "@/components/Thread";
 import { filled } from "@/config/site";
 import { getContent } from "@/lib/content";
-import { siteOf, type Faq as FaqItem, type Service, type SiteView } from "@/content/model";
+import { siteOf, type Faq as FaqItem, type Product, type Service, type SiteView } from "@/content/model";
 
-const ldFor = (site: SiteView, services: Service[], faqs: FaqItem[]) => [
-  {
+// One linked graph: the site, the business, its founder, services and products.
+const ldFor = (site: SiteView, services: Service[], products: Product[], faqs: FaqItem[]) => {
+  const biz = `${site.url}/#business`;
+  const founder = site.founder.name && { "@type": "Person", "@id": `${site.url}/#founder`, name: site.founder.name, jobTitle: "Angel card creator and spiritual guide", worksFor: { "@id": biz }, ...(site.founder.bio && { description: site.founder.bio }) };
+  return {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    name: site.name,
-    slogan: site.tagline,
-    url: site.url,
-    telephone: site.phone,
-    email: site.email,
-    priceRange: "₹₹",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: site.address.street,
-      addressLocality: site.address.locality,
-      addressRegion: site.address.region,
-      postalCode: site.address.postalCode,
-      addressCountry: site.address.country,
-    },
-    geo: { "@type": "GeoCoordinates", latitude: site.geo.lat, longitude: site.geo.lng },
-    openingHours: site.openingHoursSchema,
-    sameAs: [...Object.values(site.social), site.googleBusinessProfile].filter(filled),
-    founder: { "@type": "Person", name: site.founder.name },
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "Services",
-      itemListElement: services.map((s) => ({
-        "@type": "Offer",
-        itemOffered: { "@type": "Service", name: s.name },
-        ...(s.price && { price: s.price, priceCurrency: "INR" }),
-      })),
-    },
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-  },
-];
+    "@graph": [
+      { "@type": "WebSite", "@id": `${site.url}/#website`, url: site.url, name: site.name, alternateName: ["AngelSpeaks", "Angel Speaks Bhubaneswar"], inLanguage: "en-IN", publisher: { "@id": biz } },
+      {
+        "@type": ["LocalBusiness", "ProfessionalService"],
+        "@id": biz,
+        name: site.name,
+        alternateName: "AngelSpeaks",
+        slogan: site.tagline,
+        description: `${site.name}, ${site.tagline}. Angel card readings, angelic name, Lal Kitab astrology, numerology, Vastu and energy balancing in Bhubaneswar and online.`,
+        url: site.url,
+        image: `${site.url}/opengraph-image`,
+        logo: `${site.url}/icon.svg`,
+        ...(filled(site.phone) && { telephone: site.phone }),
+        ...(filled(site.email) && { email: site.email }),
+        priceRange: "₹₹",
+        currenciesAccepted: "INR",
+        address: {
+          "@type": "PostalAddress",
+          ...(filled(site.address.street) && { streetAddress: site.address.street }),
+          addressLocality: site.address.locality,
+          addressRegion: site.address.region,
+          ...(filled(site.address.postalCode) && { postalCode: site.address.postalCode }),
+          addressCountry: site.address.country,
+        },
+        geo: { "@type": "GeoCoordinates", latitude: site.geo.lat, longitude: site.geo.lng },
+        hasMap: `https://www.google.com/maps/search/?api=1&query=${site.geo.lat},${site.geo.lng}`,
+        openingHours: site.openingHoursSchema,
+        areaServed: [
+          { "@type": "City", name: "Bhubaneswar" },
+          { "@type": "City", name: "Cuttack" },
+          { "@type": "State", name: "Odisha" },
+          { "@type": "Country", name: "India" },
+        ],
+        knowsAbout: ["Angel cards", "Oracle cards", "Angelic name", "Lal Kitab astrology", "Pythagorean numerology", "Vastu Shastra", "Kua number", "Chakra balancing", "Kundalini", "Energy balancing"],
+        sameAs: [...Object.values(site.social), site.googleBusinessProfile].filter(filled),
+        ...(founder && { founder }),
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "Consultations",
+          itemListElement: services.map((x) => ({
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name: x.name, description: x.summary, serviceType: x.name, provider: { "@id": biz }, areaServed: "IN" },
+            ...(x.price && { price: x.price, priceCurrency: "INR" }),
+          })),
+        },
+        makesOffer: products.map((x) => ({
+          "@type": "Offer",
+          price: x.price,
+          priceCurrency: "INR",
+          itemOffered: { "@type": "Product", name: x.name, description: x.note, brand: { "@type": "Brand", name: site.name }, ...(x.photo && { image: x.photo }) },
+        })),
+      },
+      ...(faqs.length ? [{ "@type": "FAQPage", "@id": `${site.url}/#faq`, mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }] : []),
+    ],
+  };
+};
 
 export default async function Home() {
   const c = await getContent(); // cached; a save in /admin refreshes it
@@ -59,7 +83,7 @@ export default async function Home() {
   const services = c.services.filter((x) => !x.hidden);
   const products = c.products.filter((x) => !x.hidden);
   const gallery = c.gallery.filter((x) => !x.hidden);
-  const jsonLd = ldFor(site, services, c.faqs);
+  const jsonLd = ldFor(site, services, products, c.faqs);
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
