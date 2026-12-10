@@ -65,12 +65,21 @@ const ldFor = (site: SiteView, services: Service[], products: Product[], faqs: F
             ...(x.price && { price: x.price, priceCurrency: "INR" }),
           })),
         },
-        makesOffer: products.map((x) => ({
-          "@type": "Offer",
-          price: x.price,
-          priceCurrency: "INR",
-          itemOffered: { "@type": "Product", name: x.name, description: x.note, brand: { "@type": "Brand", name: site.name }, ...(x.photo && { image: x.photo }) },
-        })),
+        // Google's product check needs offers and an image on the Product itself.
+        makesOffer: products.map((x) => {
+          const offer = { "@type": "Offer", price: x.price, priceCurrency: "INR", availability: "https://schema.org/InStock", url: `${site.url}/#collection` };
+          return {
+            ...offer,
+            itemOffered: {
+              "@type": "Product",
+              name: x.name,
+              description: x.note,
+              brand: { "@type": "Brand", name: site.name },
+              image: x.photo || `${site.url}/opengraph-image`,
+              offers: offer,
+            },
+          };
+        }),
       },
       ...(faqs.length ? [{ "@type": "FAQPage", "@id": `${site.url}/#faq`, mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }] : []),
     ],
